@@ -2,268 +2,534 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f5f5f5;
+      --surface: #ffffff;
+      --surface2: #f0f0f0;
+      --border: #e0e0e0;
+      --accent: #18a0fb;
+      --accent-hover: #0d8de3;
+      --text: #1a1a1a;
+      --text-muted: #888888;
+      --success: #1a7f4b;
+      --success-bg: #d4edda;
+      --error: #721c24;
+      --error-bg: #f8d7da;
+      --warn: #856404;
+      --warn-bg: #fff3cd;
+      --radius: 4px;
+    }
+
     body {
-      font-family: Inter, sans-serif;
-      margin: 16px;
-      background: #f5f5f5;
-    }
-    
-    .container {
-      max-width: 360px;
-    }
-    
-    label {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
       font-size: 12px;
-      display: block;
-      margin-bottom: 4px;
-      font-weight: 500;
-      color: #333;
+      padding: 14px;
+      width: 320px;
     }
-    
-    input, select, button {
-      width: 100%;
-      margin-bottom: 12px;
-      padding: 8px 12px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
+
+    h3 {
       font-size: 13px;
-      box-sizing: border-box;
-    }
-    
-    button {
-      background: #18a0fb;
-      color: white;
       font-weight: 600;
-      cursor: pointer;
-      border: none;
-      transition: background 0.2s;
+      color: var(--text);
+      margin-bottom: 14px;
     }
-    
-    button:hover {
-      background: #0d8de3;
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
-    
-    button:disabled {
-      background: #ccc;
-      cursor: not-allowed;
-    }
-    
-    .status {
-      margin-top: 12px;
-      padding: 8px;
-      border-radius: 4px;
+
+    .field { margin-bottom: 12px; }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 7px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
       font-size: 12px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus, select:focus { border-color: var(--accent); }
+
+    /* Slider */
+    .slider-row { display: flex; align-items: center; gap: 10px; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(24,160,251,0.2);
+      transition: box-shadow 0.15s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      box-shadow: 0 0 0 5px rgba(24,160,251,0.25);
+    }
+
+    .quality-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      min-width: 34px;
+      text-align: right;
+    }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+    /* Previews */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .section-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    #previews {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 200px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    #previews::-webkit-scrollbar { width: 3px; }
+    #previews::-webkit-scrollbar-track { background: transparent; }
+    #previews::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      transition: border-color 0.2s;
+    }
+
+    .preview-card.done { border-color: #28a745; }
+    .preview-card.fail { border-color: #dc3545; }
+
+    .preview-thumb {
+      width: 44px; height: 44px;
+      border-radius: 3px;
+      background: var(--surface2);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .preview-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .placeholder { font-size: 18px; opacity: 0.3; }
+
+    .preview-info { flex: 1; min-width: 0; }
+
+    .preview-name-input {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      padding: 2px 4px;
+      outline: none;
+      width: 100%;
+      transition: background 0.15s, border-color 0.15s;
+      margin-bottom: 2px;
+    }
+
+    .preview-name-input:hover { background: var(--surface2); border-color: var(--border); }
+    .preview-name-input:focus { background: var(--surface2); border-color: var(--accent); }
+
+    .preview-ext { font-size: 10px; color: var(--text-muted); padding-left: 4px; }
+
+    .preview-status { font-size: 14px; flex-shrink: 0; width: 20px; text-align: center; }
+
+    .empty-state {
       text-align: center;
+      padding: 18px 12px;
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 1.7;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
     }
-    
-    .progress {
-      background: #cce5ff;
-      color: #004085;
+
+    button#export {
+      width: 100%;
+      padding: 9px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: background 0.15s, transform 0.1s;
+      margin-top: 14px;
     }
-    
-    .success {
-      background: #d4edda;
-      color: #155724;
+
+    button#export:hover:not(:disabled) { background: var(--accent-hover); }
+    button#export:active:not(:disabled) { transform: scale(0.98); }
+    button#export:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    #statusBar {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius);
+      font-size: 11px;
+      text-align: center;
+      font-weight: 500;
     }
-    
-    .error {
-      background: #f8d7da;
-      color: #721c24;
-    }
-    
-    .info {
-      background: #d1ecf1;
-      color: #0c5460;
-    }
+
+    #statusBar.info     { background: #cce5ff; color: #004085; }
+    #statusBar.progress { background: var(--warn-bg); color: var(--warn); }
+    #statusBar.success  { background: var(--success-bg); color: var(--success); }
+    #statusBar.error    { background: var(--error-bg); color: var(--error); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h3 style="margin-top: 0; margin-bottom: 16px;">Exportar para WebP</h3>
-    
-    <label>Qualidade WebP (1-100)</label>
-    <input id="quality" type="number" min="1" max="100" value="96" />
-    
-    <label>Escala</label>
-    <select id="scale">
-      <option value="0.5">0.5x</option>
-      <option value="1" selected>1x</option>
-      <option value="2">2x</option>
-      <option value="3">3x</option>
-      <option value="4">4x</option>
-    </select>
-    
-    <button id="export">Exportar WebP</button>
-    
-    <div id="statusMessage" class="status info">
-      Pronto para exportar
+
+  <h3>Exportar para WebP</h3>
+
+  <div class="field">
+    <label>Qualidade</label>
+    <div class="slider-row">
+      <input type="range" id="quality" min="1" max="100" value="96" />
+      <span class="quality-badge" id="qualityBadge">96%</span>
     </div>
   </div>
 
+  <div class="field">
+    <label>Escala</label>
+    <select id="scale">
+      <option value="0.5">0.5×</option>
+      <option value="1" selected>1×</option>
+      <option value="2">2×</option>
+      <option value="3">3×</option>
+      <option value="4">4×</option>
+    </select>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="section-header">
+    <span class="section-label">Seleção</span>
+    <span class="section-count" id="countLabel"></span>
+  </div>
+  <div id="previews">
+    <div class="empty-state">Nenhum elemento selecionado.<br/>Selecione layers no Figma para ver o preview.</div>
+  </div>
+
+  <button id="export">Exportar WebP</button>
+  <div id="statusBar" class="info">Pronto para exportar</div>
+
   <script>
-    const exportBtn = document.getElementById('export');
-    const statusMessage = document.getElementById('statusMessage');
-    
-    let isProcessing = false;
-    let totalFiles = 0;
+    const exportBtn     = document.getElementById('export');
+    const statusBar     = document.getElementById('statusBar');
+    const qualitySlider = document.getElementById('quality');
+    const qualityBadge  = document.getElementById('qualityBadge');
+    const previewsEl    = document.getElementById('previews');
+    const countLabel    = document.getElementById('countLabel');
+
+    let isExporting    = false;
+    let totalFiles     = 0;
     let processedFiles = 0;
-    
-    // Converter PNG para WebP
-    function convertPNGtoWebP(pngBase64, quality) {
+    let cardCounter    = 0;
+    const pendingIds   = [];
+    const imageMap     = {};
+
+    function updateSlider() {
+      const v   = Number(qualitySlider.value);
+      const pct = ((v - 1) / 99) * 100;
+      qualityBadge.textContent     = v + '%';
+      qualitySlider.style.background =
+        `linear-gradient(to right, #18a0fb ${pct}%, #e0e0e0 ${pct}%)`;
+    }
+    qualitySlider.addEventListener('input', updateSlider);
+    updateSlider();
+
+    function setStatus(msg, type) {
+      statusBar.textContent = msg;
+      statusBar.className   = type || 'info';
+    }
+
+    function safeId(name, index) {
+      return 'img_' + index + '_' + name.replace(/[^a-zA-Z0-9]/g, '_');
+    }
+
+    function buildThumb(pngBase64) {
+      const wrap = document.createElement('div');
+      wrap.className = 'preview-thumb';
+
+      if (!pngBase64) {
+        wrap.innerHTML = '<span class="placeholder">🖼</span>';
+        return wrap;
+      }
+
+      wrap.innerHTML = '<span class="placeholder">⏳</span>';
+
+      const img = new Image();
+      img.addEventListener('load', () => {
+        img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+        wrap.innerHTML = '';
+        wrap.appendChild(img);
+      });
+      img.addEventListener('error', () => {
+        wrap.innerHTML = '<span class="placeholder">🖼</span>';
+      });
+      img.src = 'data:image/png;base64,' + pngBase64;
+
+      return wrap;
+    }
+
+    function renderSelectionPreviews(items) {
+      previewsEl.innerHTML = '';
+      pendingIds.length    = 0;
+      Object.keys(imageMap).forEach(k => delete imageMap[k]);
+      cardCounter = 0;
+
+      if (!items || items.length === 0) {
+        countLabel.textContent = '';
+        previewsEl.innerHTML = '<div class="empty-state">Nenhum elemento selecionado.<br/>Selecione layers no Figma para ver o preview.</div>';
+        return;
+      }
+
+      countLabel.textContent = items.length + ' elemento(s)';
+
+      for (const item of items) {
+        const id = safeId(item.name, cardCounter++);
+        imageMap[id] = { originalName: item.name, customName: item.name, pngData: item.pngData };
+        pendingIds.push(id);
+
+        const card = document.createElement('div');
+        card.className   = 'preview-card';
+        card.dataset.sid = id;
+
+        card.appendChild(buildThumb(item.pngData));
+
+        const info = document.createElement('div');
+        info.className = 'preview-info';
+
+        const nameInput = document.createElement('input');
+        nameInput.type      = 'text';
+        nameInput.className = 'preview-name-input';
+        nameInput.value     = item.name;
+        nameInput.title     = 'Nome do arquivo (sem extensão)';
+        nameInput.addEventListener('input', () => {
+          imageMap[id].customName = nameInput.value.trim() || item.name;
+        });
+
+        const ext = document.createElement('div');
+        ext.className   = 'preview-ext';
+        ext.textContent = '.webp';
+
+        info.appendChild(nameInput);
+        info.appendChild(ext);
+
+        const statusEl = document.createElement('span');
+        statusEl.className   = 'preview-status';
+        statusEl.dataset.sid = id;
+        statusEl.textContent = '';
+
+        card.appendChild(info);
+        card.appendChild(statusEl);
+        previewsEl.appendChild(card);
+      }
+    }
+
+    function setCardState(id, state) {
+      const card     = previewsEl.querySelector(`.preview-card[data-sid="${id}"]`);
+      const statusEl = previewsEl.querySelector(`.preview-status[data-sid="${id}"]`);
+      if (!card || !statusEl) return;
+      card.classList.remove('done', 'fail');
+      if (state === 'done')    { card.classList.add('done'); statusEl.textContent = '✅'; }
+      if (state === 'fail')    { card.classList.add('fail'); statusEl.textContent = '❌'; }
+      if (state === 'working') { statusEl.textContent = '⏳'; }
+    }
+
+    function convertToWebP(pngBase64, quality) {
       return new Promise((resolve, reject) => {
         const img = new Image();
-        img.onload = () => {
+        img.addEventListener('load', () => {
           const canvas = document.createElement('canvas');
-          canvas.width = img.width;
-          canvas.height = img.height;
-          
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0);
-          
+          canvas.width  = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          canvas.getContext('2d').drawImage(img, 0, 0);
           canvas.toBlob(
-            (blob) => {
-              if (blob) {
-                resolve(blob);
-              } else {
-                reject(new Error('Falha na conversão para WebP'));
-              }
-            },
+            blob => blob ? resolve(blob) : reject(new Error('toBlob retornou null')),
             'image/webp',
             quality / 100
           );
-        };
-        img.onerror = reject;
-        img.src = `data:image/png;base64,${pngBase64}`;
+        });
+        img.addEventListener('error', () => reject(new Error('Erro ao carregar imagem')));
+        img.src = 'data:image/png;base64,' + pngBase64;
       });
     }
-    
-    // Fazer download
-    function downloadFile(blob, filename) {
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a   = document.createElement('a');
+      a.href = url; a.download = filename; a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
+    }
+
+    async function processOne(id, quality) {
+      const entry = imageMap[id];
+      if (!entry) return false;
+      setCardState(id, 'working');
+      processedFiles++;
+      setStatus(`Convertendo ${processedFiles}/${totalFiles}…`, 'progress');
       try {
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = filename;
-        link.style.display = 'none';
-        document.body.appendChild(link);
-        link.click();
-        
-        setTimeout(() => {
-          document.body.removeChild(link);
-          URL.revokeObjectURL(url);
-        }, 1000);
-        
+        const blob = await convertToWebP(entry.pngData, quality);
+        const name = entry.customName.replace(/\.webp$/i, '');
+        triggerDownload(blob, name + '.webp');
+        setCardState(id, 'done');
         return true;
-      } catch (error) {
-        console.error('Erro no download:', error);
+      } catch (err) {
+        console.error('Erro ao processar', entry.originalName, err);
+        setCardState(id, 'fail');
         return false;
       }
     }
-    
-    // Atualizar status (sem ícones)
-    function updateStatus(message, type = 'info') {
-      statusMessage.textContent = message;
-      statusMessage.className = `status ${type}`;
+
+    function resetExportUI() {
+      isExporting           = false;
+      exportBtn.disabled    = false;
+      exportBtn.textContent = 'Exportar WebP';
     }
-    
-    // Processar imagem
-    async function processImage(data) {
-      try {
-        processedFiles++;
-        updateStatus(`Processando ${data.name} (${processedFiles}/${totalFiles})...`, 'progress');
-        
-        const webpBlob = await convertPNGtoWebP(data.pngData, data.quality);
-        const filename = `${data.name}.webp`;
-        const success = downloadFile(webpBlob, filename);
-        
-        if (success) {
-          return { success: true, name: filename };
-        } else {
-          throw new Error('Falha no download');
-        }
-        
-      } catch (error) {
-        console.error('Erro:', error);
-        return { 
-          success: false, 
-          name: data.name, 
-          error: error.message 
-        };
-      }
-    }
-    
-    // Exportar
+
     exportBtn.addEventListener('click', () => {
-      if (isProcessing) return;
-      
-      const quality = Number(document.getElementById('quality').value);
-      const scale = Number(document.getElementById('scale').value);
-      
-      totalFiles = 0;
+      if (isExporting) return;
+
+      const ids = [...pendingIds];
+      if (ids.length === 0) {
+        setStatus('Nenhum elemento selecionado.', 'error');
+        return;
+      }
+
+      const quality = Number(qualitySlider.value);
+      const scale   = Number(document.getElementById('scale').value);
+
+      totalFiles     = 0;
       processedFiles = 0;
-      isProcessing = true;
-      
-      exportBtn.disabled = true;
-      exportBtn.textContent = 'Exportando...';
-      updateStatus('Iniciando exportação...', 'progress');
-      
-      parent.postMessage({
-        pluginMessage: {
-          type: 'export-webp',
-          quality: quality,
-          scale: scale
-        }
-      }, '*');
+      isExporting    = true;
+      exportBtn.disabled    = true;
+      exportBtn.textContent = 'Exportando…';
+      setStatus('Gerando arquivos…', 'progress');
+
+      parent.postMessage({ pluginMessage: { type: 'export-webp', quality, scale } }, '*');
     });
-    
-    // Receber mensagens
-    const pendingImages = [];
-    
+
     window.onmessage = async (event) => {
-      const msg = event.data.pluginMessage;
-      
-      switch (msg.type) {
-        case 'process-image':
-          pendingImages.push(msg);
-          updateStatus(`Recebido: ${msg.name}`, 'info');
-          break;
-          
-        case 'export-error':
-          updateStatus(`Erro em ${msg.name}: ${msg.message}`, 'error');
-          break;
-          
-        case 'export-complete':
-          totalFiles = msg.total;
-          updateStatus(`${msg.success} de ${msg.total} imagens recebidas`, 'info');
-          
-          if (pendingImages.length > 0) {
-            const results = [];
-            
-            for (const imageData of pendingImages) {
-              const result = await processImage(imageData);
-              results.push(result);
-            }
-            
-            const successful = results.filter(r => r.success).length;
-            const failed = results.filter(r => !r.success).length;
-            
-            // let summary = `${successful} arquivo(s) WebP baixado(s)`;
-            // if (failed > 0) {
-            //   summary += ` | ${failed} falha(s)`;
-            // }
-            
-            // updateStatus(summary, successful === totalFiles ? 'success' : 'error');
-            
-          } else {
-            updateStatus('Nenhuma imagem para processar', 'error');
-          }
-          
-          pendingImages.length = 0;
-          isProcessing = false;
-          exportBtn.disabled = false;
-          exportBtn.textContent = 'Exportar WebP';
-          break;
+      const msg = event.data?.pluginMessage;
+      if (!msg) return;
+
+      if (msg.type === 'selection-preview') {
+        renderSelectionPreviews(msg.items);
+        setStatus('Pronto para exportar', 'info');
+        return;
+      }
+
+      if (msg.type === 'process-image') {
+        const match = Object.values(imageMap).find(e => e.originalName === msg.name);
+        if (match) {
+          match.pngData = msg.pngData;
+        }
+        return;
+      }
+
+      if (msg.type === 'export-error') {
+        setStatus('Erro: ' + msg.name, 'error');
+        return;
+      }
+
+      if (msg.type === 'export-complete') {
+        totalFiles = pendingIds.length;
+
+        if (totalFiles === 0) {
+          setStatus('Nenhuma imagem para processar.', 'error');
+          resetExportUI();
+          return;
+        }
+
+        const quality = Number(qualitySlider.value);
+        let ok = 0;
+
+        const ids = [...pendingIds];
+        for (const id of ids) {
+          const success = await processOne(id, quality);
+          if (success) ok++;
+        }
+
+        const fail = totalFiles - ok;
+        setStatus(
+          fail === 0
+            ? ok + ' arquivo(s) exportado(s) com sucesso!'
+            : ok + ' ok · ' + fail + ' com erro',
+          fail === 0 ? 'success' : 'error'
+        );
+
+        resetExportUI();
       }
     };
   </script>

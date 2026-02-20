@@ -1,39 +1,66 @@
-// if (figma.editorType === 'figma') {
-figma.showUI(__html__, { width: 400, height: 280 });
+figma.showUI(__html__, { width: 320, height: 480 });
 
+// ── Helper: export a node as PNG base64 at low scale for preview ────────────
+async function getPreviewData(node: SceneNode & ExportMixin, scale = 0.5): Promise<string | null> {
+  try {
+    const bytes = await node.exportAsync({
+      format: 'PNG',
+      constraint: { type: 'SCALE', value: scale }
+    });
+    return figma.base64Encode(bytes);
+  } catch {
+    return null;
+  }
+}
+
+// ── Send current selection as previews to the UI ─────────────────────────────
+async function sendSelectionPreviews() {
+  const selection = figma.currentPage.selection;
+  const exportable = selection.filter((n): n is SceneNode & ExportMixin => 'exportAsync' in n);
+
+  const items: { name: string; pngData: string | null }[] = [];
+
+  for (const node of exportable) {
+    const pngData = await getPreviewData(node, 0.5);
+    items.push({ name: node.name, pngData });
+  }
+
+  figma.ui.postMessage({ type: 'selection-preview', items });
+}
+
+// ── Listen for selection changes ──────────────────────────────────────────────
+figma.on('selectionchange', () => {
+  sendSelectionPreviews();
+});
+
+// ── Send initial selection on plugin open ─────────────────────────────────────
+sendSelectionPreviews();
+
+// ── Handle export request from UI ─────────────────────────────────────────────
 figma.ui.onmessage = async (msg: any) => {
   if (msg.type !== 'export-webp') return;
 
   const selection = figma.currentPage.selection;
+  const exportable = selection.filter((n): n is SceneNode & ExportMixin => 'exportAsync' in n);
 
-  if (!selection.length) {
+  if (!exportable.length) {
     figma.notify('Selecione pelo menos um elemento');
+    figma.ui.postMessage({ type: 'export-complete', total: 0, success: 0, failed: 0 });
     return;
   }
 
-  // Mensagem inicial
-  figma.notify(`Exportando ${selection.length} elemento(s) como WebP...`);
+  figma.notify(`Exportando ${exportable.length} elemento(s)...`);
 
   let exportedCount = 0;
-  let failedCount = 0;
+  let failedCount   = 0;
 
-  for (const node of selection) {
-    if (!('exportAsync' in node)) {
-      // figma.notify(`${node.name} não pode ser exportado`);
-      continue;
-    }
-
+  for (const node of exportable) {
     try {
-      // Exportar como PNG
       const pngBytes = await node.exportAsync({
         format: 'PNG',
-        constraint: { 
-          type: 'SCALE', 
-          value: msg.scale || 1 
-        }
+        constraint: { type: 'SCALE', value: msg.scale || 1 }
       });
-      
-      // Enviar para UI
+
       figma.ui.postMessage({
         type: 'process-image',
         name: node.name,
@@ -41,38 +68,31 @@ figma.ui.onmessage = async (msg: any) => {
         quality: msg.quality || 96,
         scale: msg.scale || 1
       });
-      
+
       exportedCount++;
-      
     } catch (error: any) {
-      console.error('Erro ao exportar:', error);
+      console.error(`Erro ao exportar "${node.name}":`, error);
       failedCount++;
       figma.ui.postMessage({
         type: 'export-error',
         name: node.name,
-        message: error.message
+        message: error?.message || 'Erro desconhecido'
       });
     }
   }
 
-  // Mensagem final
-  let finalMessage = '';
   if (exportedCount > 0 && failedCount === 0) {
-    finalMessage = `${exportedCount} arquivo(s) WebP exportado(s) com sucesso`;
-  } else if (exportedCount > 0 && failedCount > 0) {
-    finalMessage = `${exportedCount} exportado(s), ${failedCount} falha(s)`;
+    figma.notify(`${exportedCount} elemento(s) exportado(s) ✓`);
+  } else if (exportedCount > 0) {
+    figma.notify(`${exportedCount} exportado(s), ${failedCount} falha(s)`);
   } else {
-    finalMessage = 'Falha na exportação';
+    figma.notify('Falha na exportação', { error: true });
   }
-  
-  figma.notify(finalMessage);
-  
-  // Enviar mensagem final para UI
+
   figma.ui.postMessage({
     type: 'export-complete',
-    total: selection.length,
+    total: exportable.length,
     success: exportedCount,
     failed: failedCount
   });
 };
-// }
