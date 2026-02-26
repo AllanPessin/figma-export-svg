@@ -1,10 +1,19 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     :root {
       --bg: #f5f5f5;
@@ -50,9 +59,12 @@
       text-transform: uppercase;
     }
 
-    .field { margin-bottom: 12px; }
+    .field {
+      margin-bottom: 12px;
+    }
 
-    input[type="text"], select {
+    input[type="text"],
+    select {
       width: 100%;
       padding: 7px 10px;
       background: var(--surface);
@@ -65,10 +77,17 @@
       transition: border-color 0.15s;
     }
 
-    input[type="text"]:focus, select:focus { border-color: var(--accent); }
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
 
     /* Slider */
-    .slider-row { display: flex; align-items: center; gap: 10px; }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
     input[type="range"] {
       -webkit-appearance: none;
@@ -84,16 +103,17 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 14px; height: 14px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: var(--accent);
       cursor: pointer;
-      box-shadow: 0 0 0 3px rgba(24,160,251,0.2);
+      box-shadow: 0 0 0 3px rgba(24, 160, 251, 0.2);
       transition: box-shadow 0.15s;
     }
 
     input[type="range"]::-webkit-slider-thumb:hover {
-      box-shadow: 0 0 0 5px rgba(24,160,251,0.25);
+      box-shadow: 0 0 0 5px rgba(24, 160, 251, 0.25);
     }
 
     .quality-badge {
@@ -105,7 +125,11 @@
       text-align: right;
     }
 
-    .divider { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 14px 0;
+    }
 
     /* Previews */
     .section-header {
@@ -138,9 +162,18 @@
       padding-right: 2px;
     }
 
-    #previews::-webkit-scrollbar { width: 3px; }
-    #previews::-webkit-scrollbar-track { background: transparent; }
-    #previews::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+    #previews::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    #previews::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    #previews::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 99px;
+    }
 
     .preview-card {
       background: var(--surface);
@@ -153,11 +186,17 @@
       transition: border-color 0.2s;
     }
 
-    .preview-card.done { border-color: #28a745; }
-    .preview-card.fail { border-color: #dc3545; }
+    .preview-card.done {
+      border-color: #28a745;
+    }
+
+    .preview-card.fail {
+      border-color: #dc3545;
+    }
 
     .preview-thumb {
-      width: 44px; height: 44px;
+      width: 44px;
+      height: 44px;
       border-radius: 3px;
       background: var(--surface2);
       flex-shrink: 0;
@@ -169,14 +208,21 @@
     }
 
     .preview-thumb img {
-      width: 100%; height: 100%;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .placeholder { font-size: 18px; opacity: 0.3; }
+    .placeholder {
+      font-size: 18px;
+      opacity: 0.3;
+    }
 
-    .preview-info { flex: 1; min-width: 0; }
+    .preview-info {
+      flex: 1;
+      min-width: 0;
+    }
 
     .preview-name-input {
       font-family: 'DM Mono', monospace;
@@ -192,12 +238,28 @@
       margin-bottom: 2px;
     }
 
-    .preview-name-input:hover { background: var(--surface2); border-color: var(--border); }
-    .preview-name-input:focus { background: var(--surface2); border-color: var(--accent); }
+    .preview-name-input:hover {
+      background: var(--surface2);
+      border-color: var(--border);
+    }
 
-    .preview-ext { font-size: 10px; color: var(--text-muted); padding-left: 4px; }
+    .preview-name-input:focus {
+      background: var(--surface2);
+      border-color: var(--accent);
+    }
 
-    .preview-status { font-size: 14px; flex-shrink: 0; width: 20px; text-align: center; }
+    .preview-ext {
+      font-size: 10px;
+      color: var(--text-muted);
+      padding-left: 4px;
+    }
+
+    .preview-status {
+      font-size: 14px;
+      flex-shrink: 0;
+      width: 20px;
+      text-align: center;
+    }
 
     .empty-state {
       text-align: center;
@@ -226,9 +288,18 @@
       margin-top: 14px;
     }
 
-    button#export:hover:not(:disabled) { background: var(--accent-hover); }
-    button#export:active:not(:disabled) { transform: scale(0.98); }
-    button#export:disabled { opacity: 0.45; cursor: not-allowed; }
+    button#export:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button#export:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button#export:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
     #statusBar {
       margin-top: 8px;
@@ -239,12 +310,28 @@
       font-weight: 500;
     }
 
-    #statusBar.info     { background: #cce5ff; color: #004085; }
-    #statusBar.progress { background: var(--warn-bg); color: var(--warn); }
-    #statusBar.success  { background: var(--success-bg); color: var(--success); }
-    #statusBar.error    { background: var(--error-bg); color: var(--error); }
+    #statusBar.info {
+      background: #cce5ff;
+      color: #004085;
+    }
+
+    #statusBar.progress {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    #statusBar.success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    #statusBar.error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
   </style>
 </head>
+
 <body>
 
   <h3>Exportar para WebP</h3>
@@ -260,11 +347,11 @@
   <div class="field">
     <label>Escala</label>
     <select id="scale">
-      <option value="0.5">0.5×</option>
-      <option value="1" selected>1×</option>
-      <option value="2">2×</option>
-      <option value="3">3×</option>
-      <option value="4">4×</option>
+      <option value="0.5">0.5x</option>
+      <option value="1" selected>1x</option>
+      <option value="2">2x</option>
+      <option value="3">3x</option>
+      <option value="4">4x</option>
     </select>
   </div>
 
@@ -275,31 +362,31 @@
     <span class="section-count" id="countLabel"></span>
   </div>
   <div id="previews">
-    <div class="empty-state">Nenhum elemento selecionado.<br/>Selecione layers no Figma para ver o preview.</div>
+    <div class="empty-state">Nenhum elemento selecionado.<br />Selecione layers no Figma para ver o preview.</div>
   </div>
 
   <button id="export">Exportar WebP</button>
   <div id="statusBar" class="info">Pronto para exportar</div>
 
   <script>
-    const exportBtn     = document.getElementById('export');
-    const statusBar     = document.getElementById('statusBar');
+    const exportBtn = document.getElementById('export');
+    const statusBar = document.getElementById('statusBar');
     const qualitySlider = document.getElementById('quality');
-    const qualityBadge  = document.getElementById('qualityBadge');
-    const previewsEl    = document.getElementById('previews');
-    const countLabel    = document.getElementById('countLabel');
+    const qualityBadge = document.getElementById('qualityBadge');
+    const previewsEl = document.getElementById('previews');
+    const countLabel = document.getElementById('countLabel');
 
-    let isExporting    = false;
-    let totalFiles     = 0;
+    let isExporting = false;
+    let totalFiles = 0;
     let processedFiles = 0;
-    let cardCounter    = 0;
-    const pendingIds   = [];
-    const imageMap     = {};
+    let cardCounter = 0;
+    const pendingIds = [];
+    const imageMap = {};
 
     function updateSlider() {
-      const v   = Number(qualitySlider.value);
+      const v = Number(qualitySlider.value);
       const pct = ((v - 1) / 99) * 100;
-      qualityBadge.textContent     = v + '%';
+      qualityBadge.textContent = v + '%';
       qualitySlider.style.background =
         `linear-gradient(to right, #18a0fb ${pct}%, #e0e0e0 ${pct}%)`;
     }
@@ -308,7 +395,7 @@
 
     function setStatus(msg, type) {
       statusBar.textContent = msg;
-      statusBar.className   = type || 'info';
+      statusBar.className = type || 'info';
     }
 
     function safeId(name, index) {
@@ -342,7 +429,7 @@
 
     function renderSelectionPreviews(items) {
       previewsEl.innerHTML = '';
-      pendingIds.length    = 0;
+      pendingIds.length = 0;
       Object.keys(imageMap).forEach(k => delete imageMap[k]);
       cardCounter = 0;
 
@@ -360,7 +447,7 @@
         pendingIds.push(id);
 
         const card = document.createElement('div');
-        card.className   = 'preview-card';
+        card.className = 'preview-card';
         card.dataset.sid = id;
 
         card.appendChild(buildThumb(item.pngData));
@@ -369,23 +456,23 @@
         info.className = 'preview-info';
 
         const nameInput = document.createElement('input');
-        nameInput.type      = 'text';
+        nameInput.type = 'text';
         nameInput.className = 'preview-name-input';
-        nameInput.value     = item.name;
-        nameInput.title     = 'Nome do arquivo (sem extensão)';
+        nameInput.value = item.name;
+        nameInput.title = 'Nome do arquivo (sem extensão)';
         nameInput.addEventListener('input', () => {
           imageMap[id].customName = nameInput.value.trim() || item.name;
         });
 
         const ext = document.createElement('div');
-        ext.className   = 'preview-ext';
+        ext.className = 'preview-ext';
         ext.textContent = '.webp';
 
         info.appendChild(nameInput);
         info.appendChild(ext);
 
         const statusEl = document.createElement('span');
-        statusEl.className   = 'preview-status';
+        statusEl.className = 'preview-status';
         statusEl.dataset.sid = id;
         statusEl.textContent = '';
 
@@ -396,12 +483,12 @@
     }
 
     function setCardState(id, state) {
-      const card     = previewsEl.querySelector(`.preview-card[data-sid="${id}"]`);
+      const card = previewsEl.querySelector(`.preview-card[data-sid="${id}"]`);
       const statusEl = previewsEl.querySelector(`.preview-status[data-sid="${id}"]`);
       if (!card || !statusEl) return;
       card.classList.remove('done', 'fail');
-      if (state === 'done')    { card.classList.add('done'); statusEl.textContent = '✅'; }
-      if (state === 'fail')    { card.classList.add('fail'); statusEl.textContent = '❌'; }
+      if (state === 'done') { card.classList.add('done'); statusEl.textContent = '✅'; }
+      if (state === 'fail') { card.classList.add('fail'); statusEl.textContent = '❌'; }
       if (state === 'working') { statusEl.textContent = '⏳'; }
     }
 
@@ -410,7 +497,7 @@
         const img = new Image();
         img.addEventListener('load', () => {
           const canvas = document.createElement('canvas');
-          canvas.width  = img.naturalWidth;
+          canvas.width = img.naturalWidth;
           canvas.height = img.naturalHeight;
           canvas.getContext('2d').drawImage(img, 0, 0);
           canvas.toBlob(
@@ -426,7 +513,7 @@
 
     function triggerDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
-      const a   = document.createElement('a');
+      const a = document.createElement('a');
       a.href = url; a.download = filename; a.style.display = 'none';
       document.body.appendChild(a);
       a.click();
@@ -453,8 +540,8 @@
     }
 
     function resetExportUI() {
-      isExporting           = false;
-      exportBtn.disabled    = false;
+      isExporting = false;
+      exportBtn.disabled = false;
       exportBtn.textContent = 'Exportar WebP';
     }
 
@@ -468,12 +555,12 @@
       }
 
       const quality = Number(qualitySlider.value);
-      const scale   = Number(document.getElementById('scale').value);
+      const scale = Number(document.getElementById('scale').value);
 
-      totalFiles     = 0;
+      totalFiles = 0;
       processedFiles = 0;
-      isExporting    = true;
-      exportBtn.disabled    = true;
+      isExporting = true;
+      exportBtn.disabled = true;
       exportBtn.textContent = 'Exportando…';
       setStatus('Gerando arquivos…', 'progress');
 
@@ -534,4 +621,5 @@
     };
   </script>
 </body>
+
 </html>

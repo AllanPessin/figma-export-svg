@@ -1,6 +1,5 @@
 figma.showUI(__html__, { width: 320, height: 480 });
 
-// ── Helper: export a node as PNG base64 at low scale for preview ────────────
 async function getPreviewData(node: SceneNode & ExportMixin, scale = 0.5): Promise<string | null> {
   try {
     const bytes = await node.exportAsync({
@@ -13,7 +12,6 @@ async function getPreviewData(node: SceneNode & ExportMixin, scale = 0.5): Promi
   }
 }
 
-// ── Send current selection as previews to the UI ─────────────────────────────
 async function sendSelectionPreviews() {
   const selection = figma.currentPage.selection;
   const exportable = selection.filter((n): n is SceneNode & ExportMixin => 'exportAsync' in n);
@@ -28,15 +26,12 @@ async function sendSelectionPreviews() {
   figma.ui.postMessage({ type: 'selection-preview', items });
 }
 
-// ── Listen for selection changes ──────────────────────────────────────────────
 figma.on('selectionchange', () => {
   sendSelectionPreviews();
 });
 
-// ── Send initial selection on plugin open ─────────────────────────────────────
 sendSelectionPreviews();
 
-// ── Handle export request from UI ─────────────────────────────────────────────
 figma.ui.onmessage = async (msg: any) => {
   if (msg.type !== 'export-webp') return;
 
