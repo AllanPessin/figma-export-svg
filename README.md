@@ -1,40 +1,37 @@
-Below are the steps to get your plugin running. You can also find instructions at:
+# Export WebP
 
-  https://www.figma.com/plugin-docs/plugin-quickstart-guide/
+Plugin para Figma que permite exportar múltiplos elementos selecionados diretamente para o formato .webp, com controle de qualidade, nome dos arquivos.
 
-This plugin template uses Typescript and NPM, two standard tools in creating JavaScript applications.
+### Funcionalidades 
+- Exporta múltiplos elementos selecionados
+- Ajuste de qualidade da imagem (1% a 100%)
+- Permite renomear arquivos antes da exportação
+- Preview das imagens selecionadas
+- Feedback visual do status de exportação
 
-First, download Node.js which comes with NPM. This will allow you to install TypeScript and other
-libraries. You can find the download link here:
+## Como usar
 
-  https://nodejs.org/en/download/
+- Abra o Figma
+- Execute o plugin
+- Selecione um ou mais elementos no canvas
+- Ajuste as configurações:
+- Qualidade
+- Escala
+- (Opcional) Edite o nome dos arquivos
+- Clique em Exportar WebP
+- Os arquivos serão baixados automaticamente.
 
-Next, install TypeScript using the command:
+## Limitações
 
-  npm install -g typescript
+Conversão acontece no navegador (Canvas)
 
-Finally, in the directory of your plugin, get the latest type definitions for the plugin API by running:
+Arquivos muito grandes podem impactar performance
 
-  npm install --save-dev @figma/plugin-typings
+Não suporta exportação em lote como ZIP (downloads individuais)
 
-If you are familiar with JavaScript, TypeScript will look very familiar. In fact, valid JavaScript code
-is already valid Typescript code.
+## Melhorias futuras
 
-TypeScript adds type annotations to variables. This allows code editors such as Visual Studio Code
-to provide information about the Figma API while you are writing code, as well as help catch bugs
-you previously didn't notice.
-
-For more information, visit https://www.typescriptlang.org/
-
-Using TypeScript requires a compiler to convert TypeScript (code.ts) into JavaScript (code.js)
-for the browser to run.
-
-We recommend writing TypeScript code using Visual Studio code:
-
-1. Download Visual Studio Code if you haven't already: https://code.visualstudio.com/.
-2. Open this directory in Visual Studio Code.
-3. Compile TypeScript to JavaScript: Run the "Terminal > Run Build Task..." menu item,
-    then select "npm: watch". You will have to do this again every time
-    you reopen Visual Studio Code.
-
-That's it! Visual Studio Code will regenerate the JavaScript file every time you save.
+- Exportar como ZIP
+- Suporte a formatos adicionais (AVIF, JPEG)
+- Otimização de performance para múltiplos arquivos
+- Configurações persistentes
